@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semi-auto-scraper"
+version = "1.0.0"
+authors = [
+  { name="Web Scraper Team" }
+]
+description = "A semi-automated web scraping tool with browser automation and user interaction support"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "click>=8.0.0",
+    "rich>=10.0.0",
+]
+
+[project.scripts]
+scraper = "scraper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scraper*"]
